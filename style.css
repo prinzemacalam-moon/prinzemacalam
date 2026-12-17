@@ -1,1 +1,364 @@
+:root {
+  --navy: #031a6b;
+  --canvas: #070b24;
+  --white: #ffffff;
+  --line: rgba(255, 255, 255, 0.3);
+  --font-main: Roboto, Arial, Helvetica, sans-serif;
+}
+
+2. BOX-SIZING / RESET
+
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+3. BASE 
+
+html {
+  background-color: var(--canvas);
+}
+
+body {
+  font-family: var(--font-main);
+  font-size: 1rem;
+  line-height: 1.4;
+  color: var(--white);
+  overflow-x: hidden;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+
+a {
+  color: var(--white);
+}
+
+ul {
+  list-style: none;
+}
+
+
+ 4. PAGE LAYOUT 
+
+body {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 8px;
+  max-width: 1440px;
+  margin: 0 auto;
+  padding: 8px;
+  background-color: var(--white);
+}
+
+body > * {
+  grid-column: 1 / -1;
+}
+
+5. HEADER 
+
+header {
+  background-color: var(--navy);
+  padding: 8px 24px;
+}
+
+h1 {
+  font-size: 2.25rem;
+  text-transform: uppercase;
+}
+
+
+.nav-toggle,
+.nav-toggle-label {
+  display: none;
+}
+
+/* 6. NAVIGATION */
+
+nav {
+  background-color: var(--navy);
+  padding: 12px 24px;
+}
+
+nav ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 32px;
+}
+
+nav a {
+  font-size: 0.9rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  text-decoration: none;
+}
+
+nav a:hover,
+nav a:focus-visible {
+  text-decoration: underline;
+}
+
+/* 7. SHARED SECTION STYLES */
+
+main {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+main > section {
+  background-color: var(--navy);
+  padding: 24px;
+}
+
+h2 {
+  font-size: 1.5rem;
+  text-transform: uppercase;
+  margin-bottom: 16px;
+}
+
+p {
+  font-size: 0.95rem;
+}
+
+
+/*8. INTRODUCTION */
+
+#introduction h2 {
+  font-size: 1.1rem;
+  margin-bottom: 8px;
+}
+
+/* 9. DIFFERENT TYPES OF COMICS */
+
+
+#comic-types {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  column-gap: 48px;
+  row-gap: 12px;
+  align-items: start;
+}
+
+#comic-types h2,
+#comic-types > p:nth-of-type(4) {
+  grid-column: 1 / -1;
+}
+
+#comic-types img {
+  width: 100%;
+  max-width: 300px;
+  height: 260px;
+  object-fit: cover;
+  grid-row: 2;
+}
+
+#comic-types > img:nth-of-type(1) { grid-column: 1; }
+#comic-types > img:nth-of-type(2) { grid-column: 2; }
+#comic-types > img:nth-of-type(3) { grid-column: 3; }
+
+#comic-types > p:nth-of-type(1) { grid-column: 1; grid-row: 3; }
+#comic-types > p:nth-of-type(2) { grid-column: 2; grid-row: 3; }
+#comic-types > p:nth-of-type(3) { grid-column: 3; grid-row: 3; }
+
+#comic-types > p:nth-of-type(4) {
+  grid-row: 4;
+  margin-top: 8px;
+}
+
+/* 10. FIVE RECOMMENDATIONS  */
+
+#recommendations {
+  display: grid;
+  grid-template-columns: 350px 1fr;
+  column-gap: 32px;
+  row-gap: 40px;
+  align-items: center;
+}
+
+#recommendations h2 {
+  grid-column: 1 / -1;
+  margin-bottom: 0;
+}
+
+#recommendations figure {
+  grid-column: 1;
+}
+
+#recommendations article {
+  grid-column: 2;
+  max-width: 640px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+#recommendations img {
+  width: 100%;
+  height: 260px;
+  object-fit: cover;
+}
+
+figcaption {
+  font-size: 0.8rem;
+  margin-top: 6px;
+}
+
+#recommendations article p {
+  font-size: 0.9rem;
+}
+
+#recommendations article p:nth-child(2) {
+  font-weight: 700;
+  text-transform: uppercase;
+}
+
+/*11. WHY I LIKE READING THEM*/
+
+#why-i-read p {
+  max-width: 100ch;
+}
+
+/*12. SOURCES */
+
+#sources ul {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+#sources li {
+  font-size: 0.85rem;
+  overflow-wrap: anywhere;
+}
+
+/* 13. FOOTER */
+
+footer {
+  background-color: var(--navy);
+  padding: 16px 24px;
+  border-top: 1px solid var(--line);
+}
+
+footer a {
+  font-size: 0.85rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  text-decoration: none;
+}
+
+/*14. MEDIA QUERY: MOBILE (390px frame) */
+
+@media (max-width: 768px) {
+
+  body {
+    padding: 6px;
+    gap: 6px;
+  }
+
+  
+  header {
+    grid-column: 1;
+    grid-row: 1;
+    padding: 10px 12px;
+  }
+
+  h1 {
+    font-size: 1rem;
+  }
+
+  .nav-toggle-label {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 4px;
+    grid-column: 2;
+    grid-row: 1;
+    padding: 0 14px;
+    background-color: var(--navy);
+    cursor: pointer;
+  }
+
+  .nav-toggle-label span {
+    display: block;
+    width: 18px;
+    height: 2px;
+    background-color: var(--white);
+  }
+
+  .nav-toggle:focus-visible + .nav-toggle-label {
+    outline: 2px solid var(--white);
+  }
+
+  
+  nav {
+    display: none;
+    width: 200px;
+    justify-self: end;
+    padding: 12px;
+    border: 2px solid #8a94c8;
+  }
+
+  .nav-toggle:checked ~ nav {
+    display: block;
+  }
+
+  nav ul {
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  main > section {
+    padding: 14px 12px;
+  }
+
+  h2 {
+    font-size: 1rem;
+    margin-bottom: 10px;
+  }
+
+  p {
+    font-size: 0.85rem;
+  }
+  
+  #comic-types {
+    grid-template-columns: 1fr;
+    row-gap: 10px;
+  }
+
+  #comic-types > img,
+  #comic-types > p {
+    grid-column: 1 !important;
+    grid-row: auto !important;
+  }
+
+  #comic-types img {
+    max-width: 100%;
+    height: 200px;
+  }
+  
+  #recommendations {
+    grid-template-columns: 1fr;
+    row-gap: 12px;
+  }
+
+  #recommendations figure,
+  #recommendations article {
+    grid-column: 1;
+    max-width: none;
+  }
+
+  #recommendations figure {
+    margin-top: 16px;
+  }
+
+  #recommendations img {
+    height: 220px;
+  }
+}
+
 
